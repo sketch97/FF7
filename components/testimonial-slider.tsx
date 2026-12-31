@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect, useCallback } from "react"
+import { useState, useEffect, useCallback, useRef } from "react"
 import { ChevronLeft, ChevronRight, Quote } from "lucide-react"
 import { cn } from "@/lib/utils"
 
@@ -20,12 +20,20 @@ interface TestimonialSliderProps {
 export function TestimonialSlider({ testimonials, autoPlay = true, interval = 6000 }: TestimonialSliderProps) {
   const [current, setCurrent] = useState(0)
   const [isTransitioning, setIsTransitioning] = useState(false)
+  const transitionTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  useEffect(() => {
+    return () => {
+      if (transitionTimer.current) clearTimeout(transitionTimer.current)
+    }
+  }, [])
 
   const goTo = useCallback((index: number) => {
     if (isTransitioning) return
     setIsTransitioning(true)
     setCurrent(index)
-    setTimeout(() => setIsTransitioning(false), 500)
+    if (transitionTimer.current) clearTimeout(transitionTimer.current)
+    transitionTimer.current = setTimeout(() => setIsTransitioning(false), 500)
   }, [isTransitioning])
 
   const next = useCallback(() => {
@@ -43,7 +51,12 @@ export function TestimonialSlider({ testimonials, autoPlay = true, interval = 60
   }, [autoPlay, interval, next])
 
   return (
-    <div className="relative glass-panel p-8 lg:p-12">
+    <div
+      role="region"
+      aria-roledescription="carousel"
+      aria-label="Member testimonials"
+      className="relative glass-panel p-8 lg:p-12"
+    >
       <Quote className="absolute top-6 left-6 w-8 h-8 text-[#8b0000]/30" />
       
       <div className="relative min-h-[200px] flex items-center justify-center">
@@ -71,7 +84,9 @@ export function TestimonialSlider({ testimonials, autoPlay = true, interval = 60
       {/* Navigation */}
       <div className="flex items-center justify-center gap-4 mt-6">
         <button
+          type="button"
           onClick={prev}
+          aria-label="Previous testimonial"
           className="p-2 hover:bg-[#8b0000]/20 transition-colors group border border-[#8b0000]/20"
           disabled={isTransitioning}
         >
@@ -82,7 +97,10 @@ export function TestimonialSlider({ testimonials, autoPlay = true, interval = 60
           {testimonials.map((_, index) => (
             <button
               key={index}
+              type="button"
               onClick={() => goTo(index)}
+              aria-label={`Go to testimonial ${index + 1}`}
+              aria-current={index === current ? "true" : undefined}
               className={cn(
                 "w-2 h-2 transition-all duration-300",
                 index === current ? "bg-[#8b0000] scale-125" : "bg-muted-foreground/30 hover:bg-muted-foreground/50"
@@ -92,7 +110,9 @@ export function TestimonialSlider({ testimonials, autoPlay = true, interval = 60
         </div>
 
         <button
+          type="button"
           onClick={next}
+          aria-label="Next testimonial"
           className="p-2 hover:bg-[#8b0000]/20 transition-colors group border border-[#8b0000]/20"
           disabled={isTransitioning}
         >

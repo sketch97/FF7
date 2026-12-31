@@ -78,6 +78,7 @@ export function Navigation() {
                 <Link
                   key={item.href}
                   href={item.href}
+                  aria-current={pathname === item.href ? "page" : undefined}
                   className={cn(
                     "px-4 py-2 text-sm font-medium tracking-wide transition-all duration-200 relative group",
                     pathname === item.href
@@ -105,7 +106,7 @@ export function Navigation() {
                 asChild
                 className="bg-[#8b0000] hover:bg-[#a00000] text-white border-0 font-semibold tracking-wide animate-pulse-glow"
               >
-                <a href="https://discord.gg/fBUJbNQSqJ" target="_blank" rel="noopener noreferrer">
+                <a href="https://discord.gg/g5DrpvjXhz" target="_blank" rel="noopener noreferrer">
                   Join Discord
                 </a>
               </Button>
@@ -113,7 +114,11 @@ export function Navigation() {
 
             {/* Mobile Menu Button */}
             <button
+              type="button"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={isMobileMenuOpen}
+              aria-controls="mobile-menu"
               className="lg:hidden p-2 text-foreground hover:text-[#8b0000] transition-colors"
             >
               {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -123,6 +128,9 @@ export function Navigation() {
 
         {/* Mobile Menu */}
         <div 
+          id="mobile-menu"
+          aria-hidden={!isMobileMenuOpen}
+          inert={!isMobileMenuOpen}
           className={cn(
             "lg:hidden absolute top-full left-0 right-0 bg-[#0a0a0a]/98 backdrop-blur-md border-b border-[#8b0000]/20 transition-all duration-300 overflow-hidden",
             isMobileMenuOpen ? "max-h-[400px] opacity-100" : "max-h-0 opacity-0"
@@ -134,6 +142,7 @@ export function Navigation() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setIsMobileMenuOpen(false)}
+                aria-current={pathname === item.href ? "page" : undefined}
                 className={cn(
                   "block px-4 py-3 text-sm font-medium tracking-wide transition-colors border-l-2",
                   pathname === item.href
@@ -149,7 +158,7 @@ export function Navigation() {
                 asChild
                 className="w-full bg-[#8b0000] hover:bg-[#a00000] text-white border-0 font-semibold tracking-wide"
               >
-                <a href="https://discord.gg/fBUJbNQSqJ" target="_blank" rel="noopener noreferrer">
+                <a href="https://discord.gg/g5DrpvjXhz" target="_blank" rel="noopener noreferrer">
                   Join Discord
                 </a>
               </Button>

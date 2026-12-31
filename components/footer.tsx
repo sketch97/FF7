@@ -23,7 +23,7 @@ const footerLinks = [
   {
     title: "Connect",
     links: [
-      { label: "Discord", href: "https://discord.gg/fBUJbNQSqJ" },
+      { label: "Discord", href: "https://discord.gg/g5DrpvjXhz" },
       { label: "Twitter", href: "https://x.com/FFFCOUSA" },
       { label: "YouTube", href: "https://www.youtube.com/@FFFCOUSA" },
       { label: "Telegram", href: "https://t.me/fffunion" },

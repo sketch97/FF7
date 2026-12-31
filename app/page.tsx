@@ -127,7 +127,7 @@ export default function HomePage() {
                   size="lg"
                   className="bg-[#8b0000] hover:bg-[#a00000] text-white border-0 font-semibold tracking-wide text-lg px-8 animate-pulse-glow"
                 >
-                  <a href="https://discord.gg/fBUJbNQSqJ" target="_blank" rel="noopener noreferrer">
+                  <a href="https://discord.gg/g5DrpvjXhz" target="_blank" rel="noopener noreferrer">
                     Join Discord
                     <ArrowRight className="ml-2 w-5 h-5" />
                   </a>
@@ -274,7 +274,7 @@ export default function HomePage() {
                 size="lg"
                 className="bg-[#8b0000] hover:bg-[#a00000] text-white border-0 font-semibold tracking-wide text-lg px-8 animate-pulse-glow"
               >
-                <a href="https://discord.gg/fBUJbNQSqJ" target="_blank" rel="noopener noreferrer">
+                <a href="https://discord.gg/g5DrpvjXhz" target="_blank" rel="noopener noreferrer">
                   <Users className="mr-2 w-5 h-5" />
                   Join Discord
                 </a>

@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect, useCallback } from "react"
+import { useState, useEffect, useCallback, useRef } from "react"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { cn } from "@/lib/utils"
 
@@ -20,12 +20,20 @@ interface HeroSliderProps {
 export function HeroSlider({ slides, autoPlay = true, interval = 5000 }: HeroSliderProps) {
   const [currentSlide, setCurrentSlide] = useState(0)
   const [isTransitioning, setIsTransitioning] = useState(false)
+  const transitionTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  useEffect(() => {
+    return () => {
+      if (transitionTimer.current) clearTimeout(transitionTimer.current)
+    }
+  }, [])
 
   const goToSlide = useCallback((index: number) => {
     if (isTransitioning) return
     setIsTransitioning(true)
     setCurrentSlide(index)
-    setTimeout(() => setIsTransitioning(false), 500)
+    if (transitionTimer.current) clearTimeout(transitionTimer.current)
+    transitionTimer.current = setTimeout(() => setIsTransitioning(false), 500)
   }, [isTransitioning])
 
   const nextSlide = useCallback(() => {
@@ -43,7 +51,12 @@ export function HeroSlider({ slides, autoPlay = true, interval = 5000 }: HeroSli
   }, [autoPlay, interval, nextSlide])
 
   return (
-    <div className="relative w-full overflow-hidden">
+    <div
+      role="region"
+      aria-roledescription="carousel"
+      aria-label="Featured content"
+      className="relative w-full overflow-hidden"
+    >
       {/* Slides Container */}
       <div className="relative min-h-[300px] lg:min-h-[400px]">
         {slides.map((slide, index) => (
@@ -75,14 +88,18 @@ export function HeroSlider({ slides, autoPlay = true, interval = 5000 }: HeroSli
 
       {/* Navigation Arrows */}
       <button
+        type="button"
         onClick={prevSlide}
+        aria-label="Previous slide"
         className="absolute left-4 top-1/2 -translate-y-1/2 p-2 glass-panel hover:bg-[#8b0000]/20 transition-colors group"
         disabled={isTransitioning}
       >
         <ChevronLeft className="w-6 h-6 text-muted-foreground group-hover:text-[#8b0000] transition-colors" />
       </button>
       <button
+        type="button"
         onClick={nextSlide}
+        aria-label="Next slide"
         className="absolute right-4 top-1/2 -translate-y-1/2 p-2 glass-panel hover:bg-[#8b0000]/20 transition-colors group"
         disabled={isTransitioning}
       >
@@ -94,7 +111,10 @@ export function HeroSlider({ slides, autoPlay = true, interval = 5000 }: HeroSli
         {slides.map((_, index) => (
           <button
             key={index}
+            type="button"
             onClick={() => goToSlide(index)}
+            aria-label={`Go to slide ${index + 1}`}
+            aria-current={index === currentSlide ? "true" : undefined}
             className={cn(
               "h-1 transition-all duration-300",
               index === currentSlide 
