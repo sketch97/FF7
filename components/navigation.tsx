@@ -105,7 +105,7 @@ export function Navigation() {
                 asChild
                 className="bg-[#8b0000] hover:bg-[#a00000] text-white border-0 font-semibold tracking-wide animate-pulse-glow"
               >
-                <a href="https://discord.gg/fBUJbNQSqJ" target="_blank" rel="noopener noreferrer">
+                <a href="https://discord.gg/g5DrpvjXhz" target="_blank" rel="noopener noreferrer">
                   Join Discord
                 </a>
               </Button>
@@ -149,7 +149,7 @@ export function Navigation() {
                 asChild
                 className="w-full bg-[#8b0000] hover:bg-[#a00000] text-white border-0 font-semibold tracking-wide"
               >
-                <a href="https://discord.gg/fBUJbNQSqJ" target="_blank" rel="noopener noreferrer">
+                <a href="https://discord.gg/g5DrpvjXhz" target="_blank" rel="noopener noreferrer">
                   Join Discord
                 </a>
               </Button>

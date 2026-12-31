@@ -277,7 +277,7 @@ export default function MediaPage() {
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <a 
-                href="https://discord.gg/fBUJbNQSqJ" 
+                href="https://discord.gg/g5DrpvjXhz" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-8 py-3 bg-[#8b0000] hover:bg-[#a00000] text-white font-semibold tracking-wide transition-colors animate-pulse-glow"

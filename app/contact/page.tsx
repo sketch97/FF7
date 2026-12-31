@@ -16,7 +16,7 @@ const socialLinks = [
     name: "Discord",
     description: "Our primary hub. Join the community.",
     icon: <MessageSquare className="w-6 h-6" />,
-    href: "https://discord.gg/fBUJbNQSqJ",
+    href: "https://discord.gg/g5DrpvjXhz",
     primary: true,
   },
   {
