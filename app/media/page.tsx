@@ -286,7 +286,9 @@ export default function MediaPage() {
                 Join for Full Access
               </a>
               <a 
-                href="#" 
+                href="https://discord.gg/g5DrpvjXhz" 
+                target="_blank" 
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-8 py-3 border border-[#8b0000]/50 text-foreground hover:bg-[#8b0000]/10 hover:border-[#8b0000] font-semibold tracking-wide transition-colors"
               >
                 <Download className="w-5 h-5" />

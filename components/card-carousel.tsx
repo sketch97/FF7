@@ -44,13 +44,17 @@ export function CardCarousel({ cards, title }: CardCarouselProps) {
           </h3>
           <div className="flex items-center gap-2">
             <button
+              type="button"
               onClick={() => scroll('left')}
+              aria-label={title ? `Scroll ${title} left` : "Scroll left"}
               className="p-2 glass-panel hover:bg-[#8b0000]/20 transition-colors group"
             >
               <ChevronLeft className="w-4 h-4 text-muted-foreground group-hover:text-[#8b0000] transition-colors" />
             </button>
             <button
+              type="button"
               onClick={() => scroll('right')}
+              aria-label={title ? `Scroll ${title} right` : "Scroll right"}
               className="p-2 glass-panel hover:bg-[#8b0000]/20 transition-colors group"
             >
               <ChevronRight className="w-4 h-4 text-muted-foreground group-hover:text-[#8b0000] transition-colors" />

@@ -32,7 +32,7 @@ export function MediaGrid({ items, columns = 3 }: MediaGridProps) {
       {items.map((item) => (
         <div
           key={item.id}
-          className="relative group aspect-video glass-panel overflow-hidden cursor-pointer"
+          className="relative group aspect-video glass-panel overflow-hidden"
           onMouseEnter={() => setHoveredId(item.id)}
           onMouseLeave={() => setHoveredId(null)}
         >
@@ -92,6 +92,17 @@ export function MediaGrid({ items, columns = 3 }: MediaGridProps) {
               hoveredId === item.id ? "border-[#8b0000]" : "border-transparent"
             )}
           />
+
+          {/* Makes the tile a real keyboard-accessible link */}
+          {item.thumbnail && (
+            <a
+              href={item.thumbnail}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${item.title} — open image in a new tab`}
+              className="absolute inset-0 z-10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#8b0000]"
+            />
+          )}
         </div>
       ))}
     </div>
